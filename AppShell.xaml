@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell x:Class="CampusCarPool.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:CampusCarPool">
+    <FlyoutItem Title="首页">
+        <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage"/>
+    </FlyoutItem>
+    <FlyoutItem Title="发布行程">
+        <ShellContent ContentTemplate="{DataTemplate local:PublishPage}" Route="PublishPage"/>
+    </FlyoutItem>
+    <FlyoutItem Title="我的行程">
+        <ShellContent ContentTemplate="{DataTemplate local:MyTripsPage}" Route="MyTripsPage"/>
+    </FlyoutItem>
+    <FlyoutItem Title="我的">
+        <ShellContent ContentTemplate="{DataTemplate local:MyPage}" Route="MyPage"/>
+    </FlyoutItem>
+</Shell>

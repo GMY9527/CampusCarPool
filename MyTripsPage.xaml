@@ -1,0 +1,24 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CampusCarPool.MyTripsPage"
+             Title="我的行程">
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20">
+            <Label Text="我发布的" FontSize="20" FontAttributes="Bold"/>
+            <Frame Padding="15">
+                <VerticalStackLayout>
+                    <Label Text="西科大 → 西安北站"/>
+                    <Label Text="状态：待匹配" TextColor="Orange"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="我参与的" FontSize="20" FontAttributes="Bold"/>
+            <Frame Padding="15">
+                <VerticalStackLayout>
+                    <Label Text="西科大 → 咸阳机场"/>
+                    <Label Text="状态：已确认" TextColor="Green"/>
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

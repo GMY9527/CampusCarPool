@@ -1,0 +1,14 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CampusCarPool.MyPage"
+             Title="我的">
+    <VerticalStackLayout Padding="20" Spacing="15" VerticalOptions="Center">
+        <Label Text="学生拼车平台" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+        <Label Text="已完成学生认证" TextColor="Green" HorizontalOptions="Center"/>
+
+        <Button Text="个人信息" HeightRequest="50"/>
+        <Button Text="设置" HeightRequest="50"/>
+        <Button Text="帮助与反馈" HeightRequest="50"/>
+        <Button Text="关于我们" HeightRequest="50"/>
+    </VerticalStackLayout>
+</ContentPage>
