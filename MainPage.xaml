@@ -1,21 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CampusCarPool.MainPage"
-             Title="校园拼车">
+             Title="Campus carpooling">
     <ScrollView Padding="20">
         <VerticalStackLayout Spacing="15">
-            <Button Text="获取当前位置（GPS）" BackgroundColor="#2196F3" TextColor="White" HeightRequest="50"/>
-            <Entry Placeholder="输入目的地搜索拼车" HeightRequest="50"/>
-            <Button Text="发布拼车行程" BackgroundColor="#F44336" TextColor="White" HeightRequest="50" Clicked="GoPublish"/>
+            <Button Text="Get the current position（GPS）" 
+                    BackgroundColor="#2196F3" 
+                    TextColor="White" 
+                    HeightRequest="50"
+                    Clicked="OnGetLocationClicked"/>
+            <Entry Placeholder="Enter a destination to search for carpooling" HeightRequest="50"/>
+            <Button Text="Publish carpool itinerary" 
+                    BackgroundColor="#F44336" 
+                    TextColor="White" 
+                    HeightRequest="50" 
+                    Clicked="GoPublish"/>
 
-            <Label Text="热门拼车" FontSize="20" FontAttributes="Bold"/>
-            <Frame Padding="15">
-                <VerticalStackLayout>
-                    <Label Text="西安科技大学 → 西安北站" FontSize="18"/>
-                    <Label Text="2026-05-15 08:30 | 剩余3位" FontSize="14" TextColor="Gray"/>
-                    <Label Text="费用：25元/人" FontSize="14" TextColor="Red"/>
-                </VerticalStackLayout>
-            </Frame>
+            <Label Text="Popular carpooling" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   Margin="0,20,0,5"/>
+            <CollectionView x:Name="HotTripsListView" ItemsSource="{Binding HotTrips}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15" Margin="0,5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Route}" FontSize="18"/>
+                                <Label Text="{Binding DepartureTime, StringFormat='{0:yyyy-MM-dd HH:mm}'}" 
+                                       FontSize="14" TextColor="Gray"/>
+                                <Label Text="{Binding PricePerPerson, StringFormat='Cost：{0:C}/person'}" 
+                                       FontSize="14" TextColor="Gray"/>
+                                <Label Text="{Binding Status}" FontSize="14" TextColor="Orange"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

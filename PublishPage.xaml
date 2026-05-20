@@ -1,25 +1,29 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CampusCarPool.PublishPage"
-             Title="发布行程">
+             Title="Release itinerary">
     <ScrollView Padding="20">
-        <VerticalStackLayout Spacing="12">
-            <Label Text="出发地"/>
-            <Entry Placeholder="学校/宿舍，支持GPS定位"/>
-            <Label Text="目的地"/>
-            <Entry Placeholder="车站、机场、商场等"/>
-            <Label Text="出发日期"/>
-            <DatePicker/>
-            <Label Text="出发时间"/>
-            <TimePicker/>
-            <Label Text="可载人数"/>
-            <Entry Placeholder="例如：3人"/>
-            <Label Text="人均费用（元）"/>
-            <Entry Placeholder="建议平摊油费"/>
-            <Label Text="备注"/>
-            <Editor Placeholder="行李多少、是否准时、路线说明" HeightRequest="80"/>
+        <VerticalStackLayout Spacing="15">
+            <Label Text="Publish carpool itinerary" FontSize="20" FontAttributes="Bold"/>
 
-            <Button Text="提交发布" BackgroundColor="#2196F3" TextColor="White" Clicked="GoMain"/>
+            <Entry Placeholder="place of departure" Text="{Binding StartAddress}"/>
+            <Entry Placeholder="destination" Text="{Binding Destination}"/>
+            <DatePicker Date="{Binding DepartureDate}" MinimumDate="{Binding Today}"/>
+            <TimePicker Time="{Binding DepartureTime}"/>
+            <Entry Placeholder="Price(yuan/person)" Keyboard="Numeric" Text="{Binding Price}"/>
+            <Entry Placeholder="Remaining seats" Keyboard="Numeric" Text="{Binding AvailableSeats}"/>
+
+            <Button Text="Release itinerary" 
+                    BackgroundColor="#F44336" 
+                    TextColor="White" 
+                    HeightRequest="50"
+                    Clicked="OnPublishClicked"/>
+
+            <Button Text="Return to the home page" 
+                    BackgroundColor="#2196F3" 
+                    TextColor="White" 
+                    HeightRequest="50"
+                    Clicked="GoMain"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

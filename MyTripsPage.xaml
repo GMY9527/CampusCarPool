@@ -1,24 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CampusCarPool.MyTripsPage"
-             Title="我的行程">
+             Title="My itinerary">
     <ScrollView Padding="20">
         <VerticalStackLayout Spacing="20">
-            <Label Text="我发布的" FontSize="20" FontAttributes="Bold"/>
-            <Frame Padding="15">
-                <VerticalStackLayout>
-                    <Label Text="西科大 → 西安北站"/>
-                    <Label Text="状态：待匹配" TextColor="Orange"/>
-                </VerticalStackLayout>
-            </Frame>
+            <Label Text="The itinerary I posted" FontSize="20" FontAttributes="Bold"/>
 
-            <Label Text="我参与的" FontSize="20" FontAttributes="Bold"/>
-            <Frame Padding="15">
-                <VerticalStackLayout>
-                    <Label Text="西科大 → 咸阳机场"/>
-                    <Label Text="状态：已确认" TextColor="Green"/>
-                </VerticalStackLayout>
-            </Frame>
+            <CollectionView ItemsSource="{Binding MyTrips}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15" Margin="5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Route}" FontSize="16"/>
+                                <Label Text="{Binding DepartureTime, StringFormat='{0:yyyy-MM-dd HH:mm}'}" 
+                                       FontSize="14" TextColor="Gray"/>
+                                <Label Text="{Binding PricePerPerson, StringFormat='Cost：{0:C}/person'}" 
+                                       FontSize="14"/>
+                                <Label Text="{Binding Status}" FontSize="14" TextColor="Orange"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
